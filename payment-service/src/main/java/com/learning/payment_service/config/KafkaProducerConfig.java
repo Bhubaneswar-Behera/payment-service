@@ -1,6 +1,6 @@
 package com.learning.payment_service.config;
 
-import com.learning.payment_service.event.PaymentEvent;
+import com.learning.payment_service.common.event.PaymentEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.context.annotation.Bean;
@@ -23,7 +23,7 @@ public class KafkaProducerConfig {
         config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
         config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, JsonSerializer.class);
 
-        // 🔥 IMPORTANT: prevents Java class name leakage in Kafka headers
+        // IMPORTANT FIX
         config.put(JsonSerializer.ADD_TYPE_INFO_HEADERS, false);
 
         return new DefaultKafkaProducerFactory<>(config);

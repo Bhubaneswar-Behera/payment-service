@@ -1,44 +1,39 @@
 package com.learning.payment_service.producer;
 
-import com.learning.payment_service.event.PaymentEvent;
+import com.learning.payment_service.common.event.PaymentEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
-@RequiredArgsConstructor
 @Slf4j
+@Service
+@RequiredArgsConstructor
 public class PaymentProducer {
 
     private static final String TOPIC = "payment-events";
 
     private final KafkaTemplate<String, PaymentEvent> kafkaTemplate;
 
+    // ✅ FIXED METHOD NAME (use publish everywhere)
     public void publish(PaymentEvent event) {
 
-        log.info(
-                "Publishing payment event. paymentId={}",
-                event.paymentId()
-        );
+        log.info("🚀 Publishing payment event: {}", event.getPaymentId());
+        event.setStatus("RECEIVED");
 
-        kafkaTemplate.send(TOPIC, event.paymentId(), event)
+        kafkaTemplate.send(TOPIC, event.getPaymentId(), event)
                 .whenComplete((result, ex) -> {
-                    if (ex != null) {
-                        log.error("Failed to publish event", ex);
-                    } else {
+
+                    if (ex == null) {
                         log.info(
-                                "Published to topic={}, partition={}, offset={}",
+                                "✅ Message sent successfully | topic={} | partition={} | offset={}",
                                 result.getRecordMetadata().topic(),
                                 result.getRecordMetadata().partition(),
                                 result.getRecordMetadata().offset()
                         );
+                    } else {
+                        log.error("❌ Failed to send message", ex);
                     }
                 });
-
-        log.info(
-                "Payment event published successfully. paymentId={}",
-                event.paymentId()
-        );
     }
 }

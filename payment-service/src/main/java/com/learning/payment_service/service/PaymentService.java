@@ -1,8 +1,8 @@
 package com.learning.payment_service.service;
 
+import com.learning.payment_service.common.event.PaymentEvent;
 import com.learning.payment_service.dto.PaymentRequest;
 import com.learning.payment_service.dto.PaymentResponse;
-import com.learning.payment_service.event.PaymentEvent;
 import com.learning.payment_service.producer.PaymentProducer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
