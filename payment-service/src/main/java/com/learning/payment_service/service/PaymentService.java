@@ -1,6 +1,6 @@
 package com.learning.payment_service.service;
 
-import com.learning.payment_service.common.event.PaymentEvent;
+import com.learning.common.event.PaymentEvent;
 import com.learning.payment_service.dto.PaymentRequest;
 import com.learning.payment_service.dto.PaymentResponse;
 import com.learning.payment_service.producer.PaymentProducer;

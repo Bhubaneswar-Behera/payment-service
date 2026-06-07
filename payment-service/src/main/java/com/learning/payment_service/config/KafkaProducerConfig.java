@@ -1,6 +1,6 @@
 package com.learning.payment_service.config;
 
-import com.learning.payment_service.common.event.PaymentEvent;
+import com.learning.common.event.PaymentEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.context.annotation.Bean;

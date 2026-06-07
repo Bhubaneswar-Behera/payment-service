@@ -1,6 +1,6 @@
 package com.learning.payment_service.controller;
 
-import com.learning.payment_service.common.event.PaymentEvent;
+import com.learning.common.event.PaymentEvent;
 import com.learning.payment_service.producer.PaymentProducer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

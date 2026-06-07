@@ -1,6 +1,6 @@
 package com.learning.payment_service.producer;
 
-import com.learning.payment_service.common.event.PaymentEvent;
+import com.learning.common.event.PaymentEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
